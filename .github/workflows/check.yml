@@ -1,0 +1,35 @@
+name: Data checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate the generated data model
+        run: npm run lint:data
+
+      - name: Build a slice of the site
+        # A full build takes ~20 minutes and ~2.5 GB of memory; a slice is
+        # enough to catch routing and rendering regressions in a pull request.
+        env:
+          BCD_LIMIT: '800'
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: npm run build

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Compat List">
+  <rect width="48" height="48" rx="11" fill="#1f2430"/>
+  <g>
+    <rect x="8" y="8" width="7.2" height="7.2" rx="2" fill="#3fb950"/>
+    <rect x="17.4" y="8" width="7.2" height="7.2" rx="2" fill="#3fb950"/>
+    <rect x="26.8" y="8" width="7.2" height="7.2" rx="2" fill="#d29922"/>
+    <rect x="36.2" y="8" width="4.2" height="7.2" rx="2" fill="#f85149"/>
+    <rect x="8" y="17.4" width="7.2" height="7.2" rx="2" fill="#3fb950"/>
+    <rect x="17.4" y="17.4" width="7.2" height="7.2" rx="2" fill="#a371f7"/>
+    <rect x="26.8" y="17.4" width="7.2" height="7.2" rx="2" fill="#3fb950"/>
+    <rect x="36.2" y="17.4" width="4.2" height="7.2" rx="2" fill="#3fb950"/>
+    <rect x="8" y="26.8" width="7.2" height="7.2" rx="2" fill="#d29922"/>
+    <rect x="17.4" y="26.8" width="7.2" height="7.2" rx="2" fill="#3fb950"/>
+    <rect x="26.8" y="26.8" width="7.2" height="7.2" rx="2" fill="#3fb950"/>
+    <rect x="36.2" y="26.8" width="4.2" height="7.2" rx="2" fill="#8b949e"/>
+    <rect x="8" y="36.2" width="7.2" height="4.2" rx="2" fill="#3fb950"/>
+    <rect x="17.4" y="36.2" width="7.2" height="4.2" rx="2" fill="#3fb950"/>
+    <rect x="26.8" y="36.2" width="7.2" height="4.2" rx="2" fill="#8b949e"/>
+    <rect x="36.2" y="36.2" width="4.2" height="4.2" rx="2" fill="#3fb950"/>
+  </g>
+</svg>
