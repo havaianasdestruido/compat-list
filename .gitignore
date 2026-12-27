@@ -1,0 +1,12 @@
+node_modules/
+build/
+.docusaurus/
+.docs/
+docs/
+src/generated/
+static/data/
+static/docs/
+static/docs-standalone.css
+.cache/
+*.log
+.DS_Store

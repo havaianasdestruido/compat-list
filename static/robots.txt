@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# The complete dataset is intentionally public.
+Sitemap: https://havaianasdestruido.github.io/compat-list/sitemap.xml
