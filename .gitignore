@@ -1,0 +1,25 @@
+# Dependencies and build-time source cache
+/node_modules
+/.cache
+
+# Docusaurus
+/.docusaurus
+/build
+
+# Generated at build time (docs, search index, and feature JSON)
+/generated
+/static/features
+/static/bcd
+/static/bcd-static.css
+/static/.nojekyll
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+.env
+.env.*
+*.log

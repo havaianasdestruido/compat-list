@@ -1,0 +1,43 @@
+{
+  "name": "compat-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Docusaurus site listing every entry from MDN browser-compat-data, with per-feature pages, browser comparisons and search.",
+  "scripts": {
+    "docusaurus": "docusaurus",
+    "pregenerate": "node scripts/prepare-bcd-source.js",
+    "generate": "node scripts/generate-bcd.js",
+    "prestart": "npm run generate",
+    "start": "docusaurus start",
+    "prebuild": "npm run generate",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 docusaurus build",
+    "serve": "docusaurus serve",
+    "test": "node --test src/plugins/bcd/lib/*.test.js",
+    "validate": "node scripts/validate-generated.js",
+    "clear": "docusaurus clear"
+  },
+  "dependencies": {
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/plugin-content-docs": "^3.10.2",
+    "@docusaurus/preset-classic": "^3.10.2",
+    "@mdn/browser-compat-data": "8.1.14",
+    "@mdx-js/react": "^3.0.0",
+    "clsx": "^2.0.0",
+    "compare-versions": "^6.1.0",
+    "prism-react-renderer": "^2.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "^3.10.2",
+    "@docusaurus/tsconfig": "^3.10.2",
+    "cross-env": "^7.0.3"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "browserslist": {
+    "production": [">0.5%", "not dead", "not op_mini all"],
+    "development": ["last 3 chrome version", "last 3 firefox version", "last 5 safari version"]
+  }
+}
