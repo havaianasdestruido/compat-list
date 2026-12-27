@@ -184,6 +184,14 @@ function notesFor(statements) {
     .filter(Boolean);
 }
 
+function flagLabel(flag) {
+  if (typeof flag === 'string') return flag;
+  if (isObject(flag)) {
+    return [flag.name, flag.type, flag.value_to_set].filter(Boolean).join(' · ') || JSON.stringify(flag);
+  }
+  return String(flag);
+}
+
 function statementDetails(statement) {
   const rows = [];
   const add = (label, value) => {
@@ -197,8 +205,11 @@ function statementDetails(statement) {
   add('Partial implementation', statement.partial_implementation ? 'Yes' : '');
   add('Alternative', statement.alternative_name);
   add('Prefix', statement.prefix);
+  if (statement.impl_url) {
+    rows.push(`<div><strong>Implementation:</strong> <a href="${escapeHtml(statement.impl_url)}">${escapeHtml(statement.impl_url)} ↗</a></div>`);
+  }
   if (Array.isArray(statement.flags) && statement.flags.length) {
-    rows.push(`<div><strong>Flags:</strong> ${statement.flags.map((flag) => `<code>${escapeHtml(flag)}</code>`).join(', ')}</div>`);
+    rows.push(`<div><strong>Flags:</strong> ${statement.flags.map((flag) => `<code>${escapeHtml(flagLabel(flag))}</code>`).join(', ')}</div>`);
   }
   const notes = notesFor([statement]);
   if (notes.length) rows.push(`<div><strong>Notes:</strong> ${notes.map(escapeHtml).join(' ')}</div>`);
@@ -408,7 +419,10 @@ function renderFeature(entry, index) {
     link(withBase(`/compare/?feature=${encodeURIComponent(record.id)}`), 'Compare this feature', 'button button-primary'),
   ].filter(Boolean).join('');
   const metadata = [];
-  if (compat && compat.spec_url) metadata.push(`<div><strong>Specification</strong><a href="${escapeHtml(compat.spec_url)}">Open spec ↗</a></div>`);
+  if (compat && compat.spec_url) {
+    const specUrls = (Array.isArray(compat.spec_url) ? compat.spec_url : [compat.spec_url]).filter((url) => typeof url === 'string' && url);
+    metadata.push(`<div><strong>Specification</strong><span>${specUrls.map((url, urlIndex) => `<a href="${escapeHtml(url)}">Open spec${specUrls.length > 1 ? ` ${urlIndex + 1}` : ''} ↗</a>`).join(' ')}</span></div>`);
+  }
   if (compat && compat.source_file) metadata.push(`<div><strong>Source</strong><a href="${escapeHtml(sourceUrl(compat.source_file))}">${escapeHtml(compat.source_file)} ↗</a></div>`);
   if (compat && Array.isArray(compat.tags) && compat.tags.length) {
     metadata.push(`<div><strong>Tags</strong><span>${compat.tags.map((tag) => `<code>${escapeHtml(tag)}</code>`).join(' ')}</span></div>`);

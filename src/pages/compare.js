@@ -6,7 +6,7 @@ import { useLocation } from '@docusaurus/router';
 import manifest from '../generated/manifest.json';
 import SupportPill from '../components/SupportPill';
 import { ArrowIcon, CheckIcon, SearchIcon } from '../components/Icons';
-import { getSupport, summarizeFeature, STATUS_LABELS } from '../utils/support';
+import { getSupport, summarizeFeature, flagLabel, STATUS_LABELS } from '../utils/support';
 
 const DEFAULT_BROWSERS = ['chrome', 'edge', 'firefox', 'safari'];
 const STATUS_FILTERS = ['all', 'supported', 'partial', 'not', 'unknown', 'flag'];
@@ -52,7 +52,8 @@ function DetailPanel({ detail, feature, browser, onClose, href }) {
       <div><span>Last supported</span><strong>{statement.version_last || '—'}</strong></div>
       <div><span>Partial implementation</span><strong>{statement.partial_implementation ? 'Yes' : 'No'}</strong></div>
       <div><span>Alternative name</span><strong>{statement.alternative_name || '—'}</strong></div>
-      <div><span>Flags</span><strong>{Array.isArray(statement.flags) && statement.flags.length ? statement.flags.join(', ') : 'None'}</strong></div>
+      <div><span>Flags</span><strong>{Array.isArray(statement.flags) && statement.flags.length ? statement.flags.map(flagLabel).join(', ') : 'None'}</strong></div>
+      <div><span>Implementation</span><strong>{statement.impl_url ? <a href={statement.impl_url} target="_blank" rel="noreferrer">{statement.impl_url} ↗</a> : '—'}</strong></div>
     </div> : <p className="cl-detail-empty">BCD has no support statement for this browser. This usually means unknown rather than explicitly unsupported.</p>}
     {support.notes.length > 0 && <div className="cl-detail-notes"><h3>Notes from BCD</h3>{support.notes.map((note, index) => <p key={index}>{String(note).replace(/<[^>]*>/g, '')}</p>)}</div>}
     <details className="cl-detail-raw"><summary>Raw support statement</summary><pre>{JSON.stringify(support.statements, null, 2)}</pre></details>

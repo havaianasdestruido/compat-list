@@ -48,6 +48,14 @@ export function versionLabel(statement) {
   return version.startsWith('≤') || version.endsWith('+') ? version : `${version}+`;
 }
 
+export function flagLabel(flag) {
+  if (typeof flag === 'string') return flag;
+  if (flag && typeof flag === 'object') {
+    return [flag.name, flag.type, flag.value_to_set].filter(Boolean).join(' · ') || JSON.stringify(flag);
+  }
+  return String(flag);
+}
+
 export function getSupport(feature, browserId) {
   const support = feature && feature.compat && feature.compat.support;
   const statements = support ? asStatements(support[browserId]) : [];
