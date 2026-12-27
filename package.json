@@ -1,0 +1,30 @@
+{
+  "name": "compat-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static Docusaurus atlas for MDN browser-compat-data",
+  "scripts": {
+    "generate": "node scripts/generate-data.js",
+    "prestart": "npm run generate",
+    "start": "docusaurus start --host 0.0.0.0",
+    "predev": "npm run generate",
+    "dev": "docusaurus start --host 0.0.0.0",
+    "prebuild": "npm run generate",
+    "build": "docusaurus build && node scripts/finalize-static.js && node scripts/validate-static.js",
+    "preview": "docusaurus serve --host 0.0.0.0 --port 3000"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.8.1",
+    "@docusaurus/preset-classic": "3.8.1",
+    "@mdn/browser-compat-data": "8.1.14",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "webpack": "5.95.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0"
+}
