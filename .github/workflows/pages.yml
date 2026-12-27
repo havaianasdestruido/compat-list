@@ -1,0 +1,67 @@
+name: Build and deploy BCD Compat
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: bcd-compat-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Generate and build the static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate every BCD page and build Docusaurus
+        run: npm run build
+        env:
+          # Fail rather than silently publishing an incomplete npm-only dataset.
+          BCD_REQUIRE_SOURCE: '1'
+          # Project Pages serves this repository below /<repository-name>/.
+          BCD_BASE_URL: /${{ github.event.repository.name }}/
+          BCD_SITE_URL: https://${{ github.repository_owner }}.github.io
+
+      - name: Validate every generated static page
+        run: npm run validate
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the static build artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

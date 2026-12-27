@@ -1,0 +1,18 @@
+/* Standalone shell styles appended to custom.css for generated feature HTML. */
+:root {
+  --ifm-background-color: #ffffff;
+  --ifm-font-color-base: #172554;
+}
+html[data-theme='dark'] {
+  --ifm-background-color: #0f172a;
+  --ifm-font-color-base: #e2e8f0;
+}
+.bcd-static-body { margin: 0; background: var(--ifm-background-color); color: var(--ifm-font-color-base); }
+.bcd-static-header { border-bottom: 1px solid var(--bcd-line); background: var(--bcd-soft); }
+.bcd-static-header-inner { max-width: 1180px; margin: 0 auto; padding: .85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.bcd-static-brand { color: var(--bcd-ink); font-size: 1.15rem; font-weight: 850; text-decoration: none; }
+.bcd-static-header nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.bcd-static-header nav a { color: var(--bcd-blue); font-size: .9rem; font-weight: 700; text-decoration: none; }
+.bcd-static-header nav a:hover { text-decoration: underline; }
+.bcd-static-footer { max-width: 1180px; margin: 2rem auto 0; padding: 1.25rem; border-top: 1px solid var(--bcd-line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--bcd-muted); font-size: .85rem; }
+.bcd-static-footer a { color: var(--bcd-blue); }
