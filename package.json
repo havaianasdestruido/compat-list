@@ -1,0 +1,53 @@
+{
+  "name": "compat-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Docusaurus documentation site with one page for every entry in MDN browser-compat-data",
+  "license": "Apache-2.0",
+  "scripts": {
+    "docusaurus": "docusaurus",
+    "generate": "node scripts/generate.mjs",
+    "start": "npm run generate && docusaurus start --host 0.0.0.0",
+    "build": "node scripts/generate.mjs && docusaurus build && node scripts/assemble.mjs",
+    "serve": "docusaurus serve --host 0.0.0.0",
+    "clear": "docusaurus clear",
+    "typecheck": "node scripts/generate.mjs --quiet >/dev/null && tsc --noEmit",
+    "assemble": "node scripts/assemble.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "preview": "node scripts/serve-build.mjs"
+  },
+  "dependencies": {
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/faster": "^3.10.2",
+    "@docusaurus/preset-classic": "^3.10.2",
+    "@mdn/browser-compat-data": "8.1.14",
+    "@mdx-js/react": "^3.1.1",
+    "@swc/core": "1.15.40",
+    "clsx": "^2.1.1",
+    "lightningcss": "^1.33.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "^3.10.2",
+    "@docusaurus/types": "^3.10.2",
+    "@types/react": "^19.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0"
+  }
+}

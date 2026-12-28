@@ -1,0 +1,125 @@
+/* Explorer styles (CSS module). */
+
+.explorer {
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.sub {
+  max-width: 84ch;
+  color: var(--ifm-font-color-secondary);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: flex-end;
+  padding: 0.9rem;
+  margin: 1rem 0;
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.filters label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filters input,
+.filters select {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--ifm-toc-border-color);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  text-transform: none;
+  letter-spacing: normal;
+  min-width: 9rem;
+}
+
+.filters input[type='search'],
+.filters input[type='text'] {
+  min-width: 12rem;
+}
+
+.status {
+  font-size: 0.86rem;
+  opacity: 0.85;
+  margin-bottom: 0.5rem;
+}
+
+.error {
+  color: var(--bcd-no, #cf222e);
+}
+
+.results {
+  overflow-x: auto;
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 8px;
+  padding: 0.25rem;
+}
+
+.results table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin: 0;
+}
+
+.results th,
+.results td {
+  padding: 0.3rem 0.55rem;
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.results thead th {
+  position: sticky;
+  top: 0;
+  background: var(--ifm-background-surface-color);
+  z-index: 1;
+}
+
+.results td.key {
+  white-space: normal;
+  min-width: 20rem;
+  max-width: 40rem;
+}
+
+.results td.glyph {
+  text-align: center;
+}
+
+.tags {
+  opacity: 0.55;
+  font-size: 0.78rem;
+}
+
+.muted {
+  opacity: 0.45;
+}
+
+.loading {
+  padding: 3rem 1rem;
+  text-align: center;
+  opacity: 0.7;
+}
